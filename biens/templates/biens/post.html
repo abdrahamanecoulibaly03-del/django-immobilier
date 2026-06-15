@@ -1,0 +1,24 @@
+{% extends 'biens/base.html' %}
+
+{% block content %}
+<h1>{{ post.title }}</h1>
+<p>{{ post.content }}</p>
+
+<!-- Carte Yandex -->
+<div id="map" style="width: 100%; height: 400px;"></div>
+
+<script src="https://api-maps.yandex.ru/2.1/?apikey=36c4279d-4fa6-4cd4-85ee-d7c92f87eead&lang=fr_FR"></script>
+<script>
+    ymaps.ready(init);
+    function init() {
+        var map = new ymaps.Map("map", {
+            center: [48.8566, 2.3522], // Paris par défaut
+            zoom: 12
+        });
+        var placemark = new ymaps.Placemark([48.8566, 2.3522]);
+        map.geoObjects.add(placemark);
+    }
+</script>
+
+<p><a href="{% url 'home' %}">Retour</a></p>
+{% endblock %}

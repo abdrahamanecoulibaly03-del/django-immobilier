@@ -1,0 +1,22 @@
+{% extends 'biens/base.html' %}
+
+{% block content %}
+    <h1>Biens immobiliers</h1>
+{% if bien.photo %}
+    <img src="{{ bien.photo.url }}" alt="{{ bien.title }}" width="100">
+{% endif %}
+    <ul>
+    {% for bien in biens %}
+        <li>
+            <div class="article-panel">
+                <p>Catégorie : {{ bien.category.name }}</p>
+                <p>Dernière modification : {{ bien.time_update|date:"d-m-Y H:i:s" }}</p>
+                <p>Catégorie : {{ bien.category.name }} | Auteur : {{ bien.author.username|default:"inconnu" }}</p>
+            </div>
+            <h2>{{ bien.title }}</h2>
+            <p>{{ bien.content }}</p>
+            <p><a href="{{ bien.get_absolute_url }}">Détails</a></p>
+        </li>
+    {% endfor %}
+    </ul>
+{% endblock %}

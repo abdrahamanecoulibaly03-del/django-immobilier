@@ -1,0 +1,22 @@
+{% extends 'biens/base.html' %}
+
+{% block content %}
+    <h1>Ajouter un bien immobilier</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% for field in form %}
+    <div class="form-group">
+        {{ field.label_tag }}
+        {{ field }}
+        {% if field.errors %}
+            <ul class="errorlist">
+                {% for error in field.errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+   {% endfor %}
+        <button type="submit">Добавить</button>
+    </form>
+{% endblock %}
